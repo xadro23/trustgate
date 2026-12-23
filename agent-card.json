@@ -1,0 +1,12 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "TrustGate Seller Agent",
+  "description": "Seller agent gated by TrustGate: payments release only after its did:t3n identity verifies on Terminal 3 and a human signs the release.",
+  "services": [
+    { "name": "DID", "endpoint": "did:t3n:27513d631f22304ad30129df4741b484c6812711", "version": "v1" }
+  ],
+  "x402Support": false,
+  "active": true,
+  "registrations": [],
+  "supportedTrust": ["tee-attestation"]
+}
