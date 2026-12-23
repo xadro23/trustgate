@@ -1,0 +1,20 @@
+{
+  "name": "trustgate",
+  "version": "1.0.0",
+  "description": "Trust gate for agent-to-agent escrow payments on Terminal 3 (T3N): verified did:t3n identity, human-signed release approval, hash-chained audit log",
+  "main": "index.js",
+  "scripts": {
+    "test": "tsx --test test/gate.test.ts",
+    "demo": "tsx src/cli.ts",
+    "register": "t3n agent host-card --file agent-card.json --env testnet"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@terminal3/t3n-sdk": "^5.50.0",
+    "tsx": "^4.23.16",
+    "viem": "^2.58.15"
+  }
+}
