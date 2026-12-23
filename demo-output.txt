@@ -1,0 +1,35 @@
+
+> trustgate@1.0.0 demo
+> tsx src/cli.ts
+
+== TrustGate demo (Terminal 3 testnet) ==
+
+1. Agents authenticate to T3N and receive did:t3n identities
+   buyer agent : did:t3n:2f4f2765a3086f231435c3367962fbb88729e004
+   seller agent: did:t3n:27513d631f22304ad30129df4741b484c6812711
+   human approver: 0xA6e6Ef45efD9a8316fbEaC4C954921900349698E
+
+2. Buyer locks escrow for a task
+   escrow 33114a11-ca42-422d-ae35-4c05393ed68d locked 25 (task 0x76d8af1db54a1d6c...)
+
+3. Seller delivers proof of work
+   proof hash anchored
+
+4. Buyer agent tries to release on its own authority
+   [T3N] DID resolves on T3N testnet: did:t3n:27513d631f22304ad30129df4741b484c6812711
+   [T3N] DID document is minimal (no published verification method yet — it fills in when the agent registers its card)
+   [T3N] No T3N-hosted agent card yet (hosting is a metered write; claim-page keys carry test credits for it)
+   released=false — no human approval — agents cannot release on their own
+
+5. Human reviews and signs the release
+   approval signed by 0xA6e6Ef45efD9a8316fbEaC4C954921900349698E
+
+6. Release through the gate
+   released=true status=released
+
+7. Audit trail (hash-chained)
+   #0 create  info  locked 25 for seller did:t3n:27513d631f22304ad30129df4741b484c6812711 task 0x76d8af1db54a1d6c1a3ff2de2933bdd76192de0d341e35768a59a63e4ddf0f6d [fadd8b335f34...]
+   #1 proof   info  proof anchored 0xabc214c92c29e7ea7fca9ab3945635760a3f245f318792ba3fbada3d7640b1d3 [749d7e2f639b...]
+   #2 release block no human approval — agents cannot release on their own [e79350b6afcc...]
+   #3 release allow released 25 to did:t3n:27513d631f22304ad30129df4741b484c6812711 (DID verified on T3N, human approval signed, proof 0xabc214c92c29e7ea7fca9ab3945635760a3f245f318792ba3fbada3d7640b1d3) [53e1539a62f2...]
+   audit chain verified: intact
